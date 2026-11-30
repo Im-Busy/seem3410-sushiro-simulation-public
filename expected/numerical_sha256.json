@@ -1,0 +1,7 @@
+{
+  "input_fingerprints.csv": "68d3f48864401af347b136815501dbfc001fd8c32925b19d2ff243d3c00bafd8",
+  "paired_contrasts.csv": "978da28c83f76d4ae3811b7c8d4dad6107ac52d0cd5a201d5914458026a283c9",
+  "paired_differences.csv": "b89cde7adf856e87b33c6e6b6c704396c0c101f1ca2874676e3ea28360c7d43c",
+  "replication_metrics.csv": "03b3cba5ecb03341410414c1c1953a49c15c05af6f979236c24adfb8905e154d",
+  "summary_metrics.csv": "f9fd7ee38690013ca78dadff1348d8552f67653cda015d43933caec3d324233f"
+}

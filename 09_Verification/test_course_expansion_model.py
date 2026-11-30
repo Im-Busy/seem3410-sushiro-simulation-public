@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 import unittest
 
-model_dir = Path(__file__).resolve().parents[1] / "06_Model"
+project = Path(__file__).resolve().parents[1]
+model_dir = project / "06_Model" if (project / "06_Model").is_dir() else project
 sys.path[:0] = [str(model_dir), str(model_dir / "tests")]
 from v2_support import assert_accounting, config, occupant, party
 from expansion_model import QueueBinSimulator, with_small_party_patience

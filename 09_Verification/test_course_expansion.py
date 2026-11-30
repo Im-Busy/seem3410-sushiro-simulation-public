@@ -7,7 +7,9 @@ import unittest
 
 from scipy.stats import lognorm
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "07_Experiments"))
+project = Path(__file__).resolve().parent.parent
+experiments = project / "07_Experiments" if (project / "07_Experiments").is_dir() else project
+sys.path.insert(0, str(experiments))
 from run_course_expansion import ORIGINAL, factorial_design
 from expansion_analysis import capped_lognormal_mean, factorial_effects, nominal_workload, normal_interval, pareto_members
 from src.schema import ScenarioConfig
