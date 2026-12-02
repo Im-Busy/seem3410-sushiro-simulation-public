@@ -1,8 +1,9 @@
 # Sushiro-inspired restaurant seating simulation
 
 This SEEM3410 project compares four booth rules during a synthetic four-hour
-dinner rush. Earliest-compatible seating is the reference policy. Queue-wide
-priority is Rule A and Front-first priority is Rule B.
+dinner rush. Earliest-compatible seating is the reference policy. The
+alternatives are queue-wide larger-party priority, front-first larger-party
+priority, and the small-party safeguard.
 
 ## Reproduce the report
 
@@ -19,13 +20,19 @@ python -B 07_Experiments/run_abandonment_study.py --output rerun/report
 python -B 09_Verification/prepare_report_results.py --results rerun/report --source-root . --report-tex rerun/report-tables.tex
 ```
 
-Use `rerun/report/paired_contrasts.csv` to check the presentation figures.
-In the report baseline (`BASE_ABANDON_90`), `B - Reference` seats 6.16
-more people in four hours and increases small-party walkaways by 2.51
-percentage points. The 90-minute mean patience applies from eligibility to
-newly eligible solo diners and pairs. Ticket expiry is a separate outcome.
-The proposal used no patience clock. The report retains that comparison
-as `SENS_NO_ABANDONMENT`, where Rule B seats 7.67 more people.
+The generated tables use the policy names from the submitted report. In
+the baseline, front-first larger-party priority seats 6.16 more people in
+four hours than earliest-compatible seating and increases small-party
+walkaways by 2.51 percentage points. The 90-minute mean patience applies
+from eligibility to newly eligible solo diners and pairs. Ticket expiry is
+a separate outcome. With patience disabled, front-first seats 7.67 more
+people than earliest-compatible seating.
+
+For a ready booth, front-first first looks for a fitting party of three to
+six among the first three active eligible positions, counting parties that
+do not fit. If that search fails, it looks farther back for a fitting party
+of four to six. If both searches fail, it takes the earliest fitting party
+of any size.
 
 The [scenario configuration](06_Model/configs/scenarios.json) and
 [course expansion settings](06_Model/course_expansion.json) record the
