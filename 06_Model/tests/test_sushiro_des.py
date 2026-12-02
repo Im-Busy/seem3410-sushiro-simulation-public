@@ -1,19 +1,8 @@
-"""Preserved deterministic regression cases from the initial DES draft.
+"""Deterministic regression tests for the seating discrete-event simulator.
 
-These original cases exercise the following subjects but do not establish the
-12 v2 obligation groups. The independent test_v2_* files supply wider coverage.
-1. All five user booth examples and diagnostic variants ([1,1,1,3,4] and [1,1,1,3]).
-2. Single-person dining party is a valid party entity.
-3. Immutable original rank_key separate from slot eligibility and physical check-in.
-4. 5-second call offer timeout releases table immediately (no 30-minute table hold).
-5. First-call 30-minute return deadline, unchanged-rank reactivation, no recall reset.
-6. Stale expiry event never cancels a present (returned) or seated party.
-7. Variable dining duration capped at 60.0 min + separate finite-cleaner queue.
-8. Contiguous counter seat adjacency + whole-booth exclusivity (no sharing/splitting).
-9. Large-party (7-12) complete-set holds using ONLY staff-observable readiness + release.
-10. Exact party conservation and [0, T_close] seat-minute area conservation.
-11. CRN exogenous input alignment across policies.
-12. Hand-checkable deterministic event trace.
+Covers booth priority rules, rank keys, call timeouts, return windows,
+dining caps, counter adjacency, large-party holds, conservation checks,
+CRN alignment, and a hand-checkable trace.
 """
 
 from __future__ import annotations
@@ -92,7 +81,7 @@ class TestSushiroDES(unittest.TestCase):
             self.assertEqual(pos_a, expected_pos, f"Variant A mismatch on {queue_sizes}")
             self.assertEqual(pos_b, expected_pos, f"Variant B mismatch on {queue_sizes}")
 
-        # Distinguishing diagnostic cases from CURRENT_MODEL_CONTRACT.md
+        # Cases distinguishing queue-wide and front-first priority
         self.assertEqual(
             select_booth_index_from_sizes([1, 1, 1, 3, 4], booth_capacity=4, policy_id="BOOTH_VARIANT_A"),
             4,
@@ -376,8 +365,6 @@ class TestSushiroDES(unittest.TestCase):
             horizon_drain_min=200.0,
             clean_mean_booth6_min=3.0,
         )
-        # Whole-system observable predictor hand cases live in
-        # test_v2_policy_prediction.py; no fixed 46-minute shortcut is an oracle.
         # Occupy B6_01 for 15 min (B6_02 is READY at t=0!). A 11-person party arrives at t=2.0 needing (B6_01, B6_02).
         # B6_02 must enter HELD_READY and accrue held_idle_seat_min until B6_01 finishes dining (15.0) + cleaning (18.0)!
         occ_b6 = make_party(party_id=99, size=5, rank_time=-5.0, checkin_time=-5.0, raw_dine=15.0, clean_scale=1.0)

@@ -1,4 +1,4 @@
-"""Public schema fixtures and independent accounting assertions."""
+"""Shared test fixtures and conservation assertions."""
 
 import math
 import sys
@@ -87,7 +87,7 @@ OUTCOME_KEYS = {
 
 
 def assert_accounting(case, sim, out):
-    """Independent population and resource checks, not just reported flags."""
+    """Verify party conservation and seat-minute accounting on simulation outputs."""
     case.assertEqual(out.interface_version, "P5_INTERFACE_V2")
     case.assertTrue(math.isclose(sum(getattr(out, n) for n in AREA_FIELDS),
                                 out.total_seat_minutes_window,

@@ -1,4 +1,4 @@
-"""Observe only public simulator calls and input/output records."""
+"""Helper simulator subclass that records scheduled events and dispatches."""
 
 import copy
 

@@ -1,4 +1,4 @@
-"""Compatibility CLI for the checked, disjoint-pilot experiment entry point."""
+"""CLI entry point for running the baseline seating simulation study."""
 
 from pathlib import Path
 import runpy

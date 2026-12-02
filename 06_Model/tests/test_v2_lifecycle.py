@@ -1,4 +1,4 @@
-"""Exact event boundaries, batching, administrative exclusion and repeat calls."""
+"""Tests for call timeouts, return windows, tie-breaking, and event batching."""
 
 import copy
 import itertools

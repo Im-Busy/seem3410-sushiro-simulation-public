@@ -1,4 +1,4 @@
-"""Independent hand checks for E1-E3 analysis."""
+"""Unit tests for workload, factorial, interval, and Pareto calculations."""
 
 import math
 from pathlib import Path

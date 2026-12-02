@@ -1,4 +1,4 @@
-"""Recompute the saved extension analyses from replication CSVs."""
+"""Verify summary statistics and conservation checks for expansion CSV outputs."""
 
 import argparse
 from collections import defaultdict

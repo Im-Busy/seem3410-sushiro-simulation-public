@@ -1,4 +1,4 @@
-"""Finite grouped turnover and claim lifecycle checked through public state."""
+"""Tests for cleaning turnover and large-party composite seat holds."""
 
 import unittest
 
@@ -179,8 +179,7 @@ class TestV2Holds(unittest.TestCase):
                             for p in sim.parties_by_id.values()))
 
     def test_infeasible_old_claim_releases_own_ready_member_preserves_other_work(self):
-        # Fault injection into exposed ownership fields models invalidation of
-        # an existing claim before the next settled dispatch.
+        # Verify an invalidated claim releases its ready booth without affecting other work.
         sim = RecordingSimulator(self.held_config(num_booths_4=0),
                                  [party(1, 11)], [], 1)
         p = sim.parties_by_id[1]
@@ -212,9 +211,7 @@ class TestV2Holds(unittest.TestCase):
     def test_latent_future_departure_cleaning_incident_does_not_change_present_claim(self):
         claims = []
         for residual, scale, incident in ((15.0, 1.0, 0), (25.0, 4.0, 1)):
-            # Both alternatives have observed start=-10 and size5. Swap hidden
-            # future durations, cleaning draws and incidents between them.
-            # The observable scores tie, so A must win in BOTH realizations.
+            # Identical observed start times and party sizes must tie-break to A regardless of hidden durations.
             initial = [occupant(90, ("B6_01",), residual, size=5, start=-10.0,
                                 base_cleaning_Scale=scale, incident_flag=incident),
                        occupant(91, ("B6_02",), 40.0 - residual, size=5, start=-10.0,

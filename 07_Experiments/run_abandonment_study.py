@@ -1,4 +1,4 @@
-"""Reproduce the matched abandonment-baseline study used in the rebuilt report."""
+"""Run the matched abandonment baseline and sensitivity experiments."""
 from __future__ import annotations
 
 import argparse
@@ -161,7 +161,7 @@ def main():
                else HERE / "results/kaggle_sushi/booking_profile.json")
     parser.add_argument("--profile", type=Path, default=profile)
     parser.add_argument("--prior-s8", type=Path, help="Course-expansion replication_metrics.csv for replay checking")
-    parser.add_argument("--replications", type=int, default=160, help="Use fewer sets for a diagnostic run")
+    parser.add_argument("--replications", type=int, default=160, help="Number of matched replications to run (2-160)")
     parser.add_argument("--workers", type=int, default=min(12, os.cpu_count() or 4))
     args = parser.parse_args()
     out_dir = args.output.resolve()

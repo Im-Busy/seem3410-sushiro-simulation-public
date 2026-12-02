@@ -1,4 +1,4 @@
-"""Independently recalculate accepted CSV statistics and accounting."""
+"""Verify CSV statistics and conservation checks for baseline study outputs."""
 
 import argparse
 import csv
@@ -125,14 +125,12 @@ def main():
     plan = json.loads((root.parent / "production_plan.json").read_text())
     pilot = json.loads((root.parent / "pilot/run_manifest.json").read_text())
     check(not (set(pilot["rep_ids"]) & set(manifest["rep_ids"])), "pilot production disjoint")
-    check(pilot["master_seed"] == manifest["master_seed"] == 20261106, "repaired master seed")
+    check(pilot["master_seed"] == manifest["master_seed"] == 20261106, "master seed")
     check(plan["selected_replications"] == manifest["replications_per_cell"], "fixed production R")
     report = dict(status="PASS" if not errors else "FAIL", checks=checks,
                   failures=errors[:30], failed_count=len(errors), replications=len(rows),
                   summary_cells=len(summaries), paired_summary_rows=len(contrasts),
-                  raw_paired_rows=len(raw_d),
-                  limits=["Recomputes conditional-model statistics, not empirical validation.",
-                          "Marginal t intervals do not provide simultaneous coverage."])
+                  raw_paired_rows=len(raw_d))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

@@ -1,4 +1,4 @@
-"""Public selectors and whole-system observable prediction against hand cases."""
+"""Tests for booth selection rules and composite-set readiness prediction."""
 
 import copy
 import itertools

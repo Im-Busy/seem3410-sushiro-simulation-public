@@ -41,7 +41,7 @@ profile](07_Experiments/results/kaggle_sushi/booking_profile.json) from the
 [Recruit reservation data](https://www.kaggle.com/datasets/anvesh525/recruit-restaurant-visitor-forecasting-data).
 It represents scheduled bookings from 11 Japanese sushi restaurants. The
 [Sushiro Hong Kong app instructions](https://www.facebook.com/SUSHIROHONGKONG/videos/613189672422879/)
-provide context for check-in. The team had no observed branch records.
+provide context for check-in. All branch arrival and service parameters are synthetic.
 
 ## Reproduce the proposal and earlier sensitivity runs
 
@@ -51,7 +51,7 @@ as the final report baseline.
 
 ```sh
 python -B 07_Experiments/run_study.py --output-dir rerun/base
-python -B 09_Verification/verify_statistics.py --results rerun/base/production --output rerun/base/statistics_receipt.json
+python -B 09_Verification/verify_statistics.py --results rerun/base/production --output rerun/base/statistics_summary.json
 python -B compare_expected.py --results rerun/base/production
 python -B 07_Experiments/run_course_expansion.py --accepted rerun/base --output rerun/expansion
 python -B 09_Verification/verify_course_expansion.py rerun/expansion

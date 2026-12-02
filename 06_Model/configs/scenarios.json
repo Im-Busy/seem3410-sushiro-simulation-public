@@ -1,9 +1,8 @@
 {
   "schema_version": 2,
-  "interface_version": "P5_INTERFACE_V2",
   "as_of": "2026-11-05",
   "timezone": "Asia/Hong_Kong",
-  "source_type": "SYNTHETIC_SCENARIO_SUITE_NOT_EMPIRICAL_BRANCH_OBSERVATION",
+  "source_type": "synthetic_scenario_suite",
   "master_seed": 20261106,
   "pilot_replications": 10,
   "production_first_rep_id": 1000,
@@ -86,14 +85,14 @@
     },
     {
       "scenario_id": "S6_WALKIN_ONLY_FALLBACK",
-      "description": "Relabel the same physical check-in tape as walk-in after all draws; retain unarrived booking ledger",
+      "description": "Relabel checked-in reservations as walk-ins while keeping unarrived no-shows",
       "overrides": {
         "channel_transform": "WALKIN_ONLY"
       }
     },
     {
       "scenario_id": "S7_SIZE3_ENRICHED_MIX",
-      "description": "Size-3 enriched party mix (34% size-3 parties) stressing the D-018 fork between Booth Variant A and Booth Variant B",
+      "description": "Size-3 enriched party mix (34% size-3 parties) comparing queue-wide and front-first larger-party priority",
       "overrides": {
         "walkin_size_probs": [0.18, 0.26, 0.34, 0.14, 0.05, 0.03],
         "reservation_size_probs": [0.04, 0.20, 0.34, 0.26, 0.10, 0.06]

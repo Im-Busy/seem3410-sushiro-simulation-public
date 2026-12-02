@@ -1,4 +1,4 @@
-"""Small, source-independent oracles derived from the frozen P5 v2 rules."""
+"""Reference booth-selection and trace-area fixtures."""
 
 from fractions import Fraction
 
@@ -25,8 +25,7 @@ def booth_choice(sizes, capacity, policy):
     return min(candidates, key=preference)[0] if candidates else None
 
 
-# Explicit human examples plus the fixed contract's diagnostic/capacity cases.
-# Values are one-based; these fixtures do not call any production selector.
+# Expected 1-based queue positions for representative booth-selection cases.
 BOOTH_CASES = (
     ((3, 1, 1, 4), 4, (1, 1, 1)),
     ((1, 3, 4, 2), 4, (1, 2, 2)),

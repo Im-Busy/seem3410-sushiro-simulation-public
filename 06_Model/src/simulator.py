@@ -1,4 +1,4 @@
-"""Finite-horizon heap DES for the frozen P5_INTERFACE_V2 synthetic model."""
+"""Discrete-event simulator for restaurant seating policies."""
 
 from __future__ import annotations
 
@@ -544,7 +544,7 @@ class SushiroSimulator:
                 self._initiate_call(party, spec.resource_ids, False, self.get_active_eligible_queue())
 
     def dispatch_seating(self) -> None:
-        """Allocate after a complete same-time state phase."""
+        """Assign ready counters, booths, and composite sets to eligible parties."""
         self._update_large_party_holds_and_dispatch()
         counters = [u for u in self.resources if u.resource_type == ResourceType.COUNTER]
         while True:

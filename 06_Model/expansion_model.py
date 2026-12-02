@@ -1,4 +1,4 @@
-"""Optional Tier 1 inputs and queue measurement for the proposal simulator."""
+"""Small-party patience inputs and binned queue-length tracking."""
 
 from dataclasses import replace
 import math
@@ -32,7 +32,7 @@ def with_small_party_patience(parties, new_eligible_ids, *, mean_min, seed, rep_
 
 
 class QueueBinSimulator(SushiroSimulator):
-    """Split old-state active queue area without introducing clock events."""
+    """Record active queue length by fixed time bins during simulation."""
 
     def __init__(self, *args, queue_bin_min, **kwargs):
         super().__init__(*args, **kwargs)

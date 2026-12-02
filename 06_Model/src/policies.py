@@ -1,11 +1,10 @@
-"""Stateless seating allocation policies and staff-observable composite-set estimators.
+"""Stateless seating allocation policies and composite-set readiness estimators.
 
 Implements:
-- FCFS_COMPAT: Earliest physically compatible active eligible party in rank_key order.
-- BOOTH_VARIANT_A: Earliest fitting 3-6 party anywhere in active_queue; else earliest 1-2.
-- BOOTH_VARIANT_B: Earliest fitting 3-6 party among first 3 active eligible parties;
-  else earliest fitting 4-6 party at position >= 4 (0-based >= 3); else earliest compatible.
-- BOOTH_SAFEGUARD_FAIRNESS: Variant A (or B) with small-party bypass/wait safeguard.
+- FCFS_COMPAT: Earliest-compatible seating in original rank order.
+- BOOTH_VARIANT_A: Queue-wide larger-party priority (3-6 anywhere, then 1-2).
+- BOOTH_VARIANT_B: Front-first larger-party priority (3-6 in top 3, then 4-6, then any fitting party).
+- BOOTH_SAFEGUARD_FAIRNESS: Larger-party priority with small-party bypass and wait limits.
 """
 
 from __future__ import annotations
@@ -281,10 +280,7 @@ def predict_resource_ready_time_observable(
     *,
     observable_context: Optional[Mapping[str, object]] = None,
 ) -> float:
-    """Predict ready time of a single resource using ONLY staff-observable information at `now`.
-
-    Never reads realized future dining duration D_raw or realized cleaning duration C_task.
-    """
+    """Predict when a resource will be ready using information observable at `now`."""
     if observable_context is not None:
         predictions, membership = _shadow_readiness(now, config, effective_cleaners, observable_context)
         if unit.state in (ResourceState.READY, ResourceState.HELD_READY):

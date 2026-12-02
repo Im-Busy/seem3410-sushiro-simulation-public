@@ -1,4 +1,4 @@
-"""Fail visibly when the fixed additive public v2 interface is missing."""
+"""Verify required model schema fields, event priorities, and exports."""
 
 import inspect
 import unittest

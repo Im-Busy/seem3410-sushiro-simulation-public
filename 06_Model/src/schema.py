@@ -207,7 +207,7 @@ class ScenarioConfig:
         self.validate()
 
     def validate(self) -> None:
-        """Validate study settings without changing or normalizing caller inputs."""
+        """Validate scenario configuration fields."""
         policies = {
             "FCFS_COMPAT", "BOOTH_VARIANT_A", "BOOTH_VARIANT_B",
             "BOOTH_SAFEGUARD_FAIRNESS",
@@ -245,7 +245,7 @@ class ScenarioConfig:
             raise ValueError("close must not exceed drain")
         if (self.call_allowance_min != 5.0 / 60.0
                 or self.return_validity_min != 30.0 or self.dining_cap_min != 60.0):
-            raise ValueError("P5_INTERFACE_V2 fixes the 5-second, 30-minute and 60-minute rules")
+            raise ValueError("Call allowance (5s), return window (30 min), and dining cap (60 min) are fixed")
         for name in (
             "reservation_noshow_prob", "large_party_prob", "walkin_call1_resp_prob",
             "reservation_call1_resp_prob", "skip_return_prob", "recall_resp_prob",
@@ -300,7 +300,7 @@ class ReplicationOutput:
     rep_id: int
     master_seed: int
     effective_cleaners: int
-    # NEW cohort excludes boundary waiters and requires 0 <= eligibility < close.
+    # Evaluation cohort excludes initial waiters and requires 0 <= eligibility < close.
     total_generated_parties: int
     eval_cohort_parties: int
     eval_cohort_persons: int

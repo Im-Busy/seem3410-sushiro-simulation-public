@@ -1,7 +1,4 @@
-"""Run a disjoint pilot and fixed production batch for the synthetic study.
-
-Original project analysis code. No instructor code or data is imported.
-"""
+"""Run the pilot sizing and production simulation batches for the baseline study."""
 
 from __future__ import annotations
 
@@ -174,7 +171,7 @@ def run_batch(spec, rep_ids, output, phase):
     sources = {f"src/{p.name}": digest(p) for p in sorted((MODEL / "src").glob("*.py"))}
     manifest = dict(
         schema_version=2, phase=phase, as_of="2026-11-05",
-        timezone="Asia/Hong_Kong", evidence="synthetic_scenario_not_branch_validation",
+        timezone="Asia/Hong_Kong", study_type="synthetic_simulation",
         master_seed=spec["master_seed"], rep_ids=list(rep_ids),
         replications_per_cell=len(rep_ids), policies=spec["policies"],
         environments=[e["scenario_id"] for e in spec["environments"]],
@@ -183,7 +180,7 @@ def run_batch(spec, rep_ids, output, phase):
         all_party_conservation_passed=True, all_seat_minute_conservation_passed=True,
         elapsed_seconds=time.perf_counter() - start, local_worker_processes=workers,
         files={p.name: digest(p) for p in sorted(output.glob("*.csv"))},
-        ci="marginal paired Student t; independent replication sets; no multiplicity adjustment",
+        ci="paired Student t 95% intervals across independent replications",
     )
     (output / "run_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return rows, summary, contrasts, manifest
@@ -287,7 +284,7 @@ def size_production(contrasts, precision):
                       p["planned_half_widths"][str(selected)] > p["target_half_width"] for p in plan)
     return dict(selected_replications=selected, planning_cap=precision["maximum"], cap_binding=cap_binding,
                 unavailable_targets=sum(p["pilot_n"] < 2 for p in plan),
-                basis="fixed from disjoint pilot; no extension based on production outcomes",
+                basis="fixed from disjoint pilot",
                 contrasts=plan)
 
 
@@ -297,7 +294,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--phase", choices=("pilot", "production", "all"), default="all")
     parser.add_argument("--replications", type=int, default=None,
-                        help="Explicit override for a separately labelled diagnostic rerun")
+                        help="Optional override for the number of production replications")
     args = parser.parse_args()
     spec = json.loads(args.config.read_text(encoding="utf-8"))
     precision = spec["precision_plan"]
@@ -340,12 +337,12 @@ def main():
                                     target=precision["targets"][row["metric"]],
                                     achieved=row["diff_n"] == n and hw is not None
                                     and hw <= precision["targets"][row["metric"]]))
-        receipt = dict(replications=n, diagnostic_override=args.replications is not None,
+        summary = dict(replications=n, diagnostic_override=args.replications is not None,
                        config_sha256=digest(args.config), goals=targets,
                        all_goals_met=all(r["achieved"] for r in targets))
-        (output / "precision_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+        (output / "precision_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(json.dumps({"runs": manifest["total_replication_runs"],
-                          "all_planned_precision_goals_met": receipt["all_goals_met"]}), flush=True)
+                          "all_planned_precision_goals_met": summary["all_goals_met"]}), flush=True)
     return 0
 
 

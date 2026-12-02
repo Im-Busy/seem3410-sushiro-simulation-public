@@ -296,7 +296,7 @@ def generate_replication_inputs(
             is_noshow = bool(float(rng_res.random()) < config.reservation_noshow_prob)
             offset = float(np.clip(rng_res.normal(loc=-3.0, scale=6.0), -15.0, 20.0))
             # First-slot check-ins begin at the modeled opening boundary.
-            # Do not clamp late check-ins to close and manufacture an admission.
+            # Exclude late check-ins rather than clamping them to closing time.
             chk_t = None if is_noshow else max(0.0, slot_t + offset)
             res_raw.append((rank_t, slot_t, chk_t))
 

@@ -1,4 +1,4 @@
-"""Oracle self-checks run without importing the concurrently edited source."""
+"""Self-checks for reference test fixtures and test module syntax."""
 
 import ast
 import unittest

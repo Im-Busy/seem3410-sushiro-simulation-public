@@ -1,4 +1,4 @@
-"""Compare rerun numerical CSVs to the accepted checked evidence."""
+"""Compare generated numerical CSVs against expected SHA-256 checksums."""
 import argparse
 import hashlib
 import json

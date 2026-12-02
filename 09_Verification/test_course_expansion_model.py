@@ -1,4 +1,4 @@
-"""Hand cases for the optional patience tape and queue observer."""
+"""Unit tests for small-party patience deadlines and queue-bin tracking."""
 
 from dataclasses import replace
 from pathlib import Path

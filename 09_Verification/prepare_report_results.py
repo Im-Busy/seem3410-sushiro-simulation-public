@@ -1,4 +1,4 @@
-"""Independently check matched report inputs and render the numerical TeX tables."""
+"""Verify matched simulation results and generate the report LaTeX tables."""
 
 import argparse
 import csv
@@ -104,7 +104,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--prior-s8", type=Path, help="Course-expansion results directory")
-    parser.add_argument("--source-root", type=Path, help="Check source hashes against the original run tree")
+    parser.add_argument("--source-root", type=Path, help="Verify recorded source SHA-256 hashes against this directory")
     parser.add_argument("--report-tex", type=Path, help="Optional new path for generated numerical tables")
     args = parser.parse_args()
     run = args.results

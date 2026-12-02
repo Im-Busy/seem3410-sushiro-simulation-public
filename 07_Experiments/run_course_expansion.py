@@ -1,4 +1,4 @@
-"""Run S8 and the E1-E3 course analyses without writing to the accepted study."""
+"""Run the patience sensitivity, safeguard factorial, and queue-trajectory experiments."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -201,8 +201,8 @@ def analyze(metrics, queues, design):
     return summaries, contrasts, effects, pareto, trajectory
 
 
-def frozen_hashes(accepted):
-    """Check both saved numerical editions, their simulator sources and base config."""
+def baseline_hashes(accepted):
+    """Verify saved baseline outputs, simulator sources, and config checksums."""
     hashes = {}
     plan = accepted / "production_plan.json"
     config = MODEL / "configs" / "scenarios.json"
@@ -217,7 +217,7 @@ def frozen_hashes(accepted):
     for path, sha in expected.items():
         actual = digest(path)
         if actual != sha:
-            raise AssertionError(f"Frozen baseline hash mismatch: {path}")
+            raise AssertionError(f"Baseline hash mismatch: {path}")
         key = path.relative_to(accepted) if path.is_relative_to(accepted) else path.relative_to(MODEL)
         hashes[key.as_posix()] = actual
     return hashes
@@ -274,7 +274,7 @@ def main():
         source_path, settings_path,
     )}
     source_hashes.update({f"src/{p.name}": digest(p) for p in sorted((MODEL / "src").glob("*.py"))})
-    before = frozen_hashes(accepted) if accepted else None
+    before = baseline_hashes(accepted) if accepted else None
     seed = source["master_seed"]
     first = settings["first_replication"]
     reps = list(range(first, first + selected))
@@ -296,7 +296,7 @@ def main():
     if len(metrics) != expected_runs or (accepted and len(replays) != selected * len(ORIGINAL)):
         raise AssertionError("Unexpected run count")
     replay_fields = check_replays(accepted, env["scenario_id"], replays) if accepted else None
-    if accepted and frozen_hashes(accepted) != before:
+    if accepted and baseline_hashes(accepted) != before:
         raise AssertionError("Accepted baseline changed during the run")
     summaries, contrasts, effects, pareto, trajectory = analyze(metrics, queues, design)
     tables = {
@@ -316,14 +316,14 @@ def main():
         for filename, rows in tables.items():
             write_csv(staging / filename, rows)
         manifest = dict(
-            version=1, evidence="synthetic_not_empirical_branch_validation",
+            version=1, study_type="synthetic_simulation",
             master_seed=seed, replication_ids=reps, runs=len(metrics),
             design=settings, factorial_cells=design, original_policies=ORIGINAL,
             patience_stream=PATIENCE_STREAM, python=platform.python_version(), numpy=np.__version__,
             window_min=cfg.horizon_close_min, follow_up_min=cfg.horizon_drain_min,
-            ci="marginal approximate normal 95%: estimate +/- 1.96 * replication SE",
+            ci="normal 95% intervals across independent replications",
             baseline_replay_rows=len(replays), baseline_replay_fields=replay_fields,
-            verified_frozen_hashes=before, source_sha256=source_hashes,
+            verified_baseline_hashes=before, source_sha256=source_hashes,
             output_sha256={name: digest(staging / name) for name in tables},
             elapsed_seconds=round(time.perf_counter() - start, 3),
         )

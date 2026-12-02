@@ -1,4 +1,4 @@
-"""Endpoint/estimand hand cases and complete physical input-tape comparisons."""
+"""Tests for horizon snapshots, wait metrics, and input tape generation."""
 
 import copy
 import math
@@ -15,7 +15,6 @@ from src.schema import Channel, PartyStatus
 
 
 def simulate(*args, **kwargs):
-    # Generator-only checks can run while the source worker replaces the engine.
     from v2_simulation_support import simulate as run_fixture
     return run_fixture(*args, **kwargs)
 

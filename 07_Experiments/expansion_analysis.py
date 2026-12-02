@@ -1,4 +1,4 @@
-"""Nominal workloads and Week 6 contrasts for the course expansion."""
+"""Nominal workload calculations and statistical summary helpers."""
 
 import math
 from statistics import NormalDist, mean, stdev
@@ -22,7 +22,7 @@ def capped_lognormal_mean(raw_mean, raw_sd, cap):
 
 
 def nominal_workload(cfg):
-    """Apply the home-pool check as accounting, not as the DES dispatch rule."""
+    """Compute nominal workload-to-capacity ratios by seat pool."""
     if (len(cfg.walkin_size_probs) != 6 or len(cfg.reservation_size_probs) != 6
             or cfg.large_party_prob or cfg.horizon_close_min != 240):
         raise ValueError("E1 expects the proposal's size 1-6, 240-minute setup")
@@ -71,7 +71,7 @@ def nominal_workload(cfg):
 
 
 def normal_interval(values):
-    """Marginal course approximation over independent replication sets."""
+    """Compute a 95% normal confidence interval across replications."""
     usable = [v for v in values if v is not None and math.isfinite(v)]
     n = len(usable)
     estimate = mean(usable) if n else None
