@@ -1,53 +1,64 @@
 # Sushiro-inspired restaurant seating simulation
 
-This SEEM3410 project compares booth assignment rules in a synthetic dinner
-rush. The report baseline includes abandonment by newly eligible solo diners
-and pairs. Earliest-compatible seating serves as the analytical comparator.
-See the [study guide](docs/COURSE_RELEASE.md) for assumptions, event ordering,
-measurement definitions and the policy trade-offs.
+This SEEM3410 project compares four booth rules during a synthetic four-hour
+dinner rush. Earliest-compatible seating is the reference policy. Queue-wide
+priority is Rule A and Front-first priority is Rule B.
 
 ## Reproduce the report
 
-Run these commands with Python 3.13 from this repository. The full study uses
-6,400 simulations. Add `--replications 2` to the runner for an 80-run check.
+Run from the repository root with Python 3.13. Use new output directories.
+The report uses seed `20261106` and replication IDs `1000` through `1159`
+across ten settings and four rules, for 6,400 runs. Add `--replications 2`
+to the runner for an 80-run check.
 
-```text
+```sh
 python -m pip install -r requirements.txt
 python -B -m unittest discover -s 06_Model/tests -p "test_*.py"
 python -B -m unittest discover -s 09_Verification -p "test_*.py"
-python -B 07_Experiments/run_abandonment_study.py --prior-s8 07_Experiments/results/course_expansion/replication_metrics.csv --output rerun/report
-python -B 09_Verification/prepare_report_results.py --results rerun/report --prior-s8 07_Experiments/results/course_expansion --source-root .
+python -B 07_Experiments/run_abandonment_study.py --output rerun/report
+python -B 09_Verification/prepare_report_results.py --results rerun/report --source-root . --report-tex rerun/report-tables.tex
 ```
 
-To verify the [frozen report evidence](07_Experiments/results/report_abandonment),
-pass that directory as `--results` and omit `--source-root`. Its manifest
-records the original execution paths and source hashes. Use `--report-tex`
-with a new path to generate the report's numerical tables.
+Use `rerun/report/paired_contrasts.csv` to check the presentation figures.
+In the report baseline (`BASE_ABANDON_90`), `B - Reference` seats 6.16
+more people in four hours and increases small-party walkaways by 2.51
+percentage points. The 90-minute mean patience applies from eligibility to
+newly eligible solo diners and pairs. Ticket expiry is a separate outcome.
+The proposal used no patience clock. The report retains that comparison
+as `SENS_NO_ABANDONMENT`, where Rule B seats 7.67 more people.
 
-The [offline seating visualizer](visualizer/index.html) replays a single
-illustrative evening at a time. Its Japanese bookings replay uses the earlier
-configuration with abandonment disabled.
+The [scenario configuration](06_Model/configs/scenarios.json) and
+[course expansion settings](06_Model/course_expansion.json) record the
+synthetic inputs. The booking sensitivity uses the included [aggregate
+profile](07_Experiments/results/kaggle_sushi/booking_profile.json) from the
+[Recruit reservation data](https://www.kaggle.com/datasets/anvesh525/recruit-restaurant-visitor-forecasting-data).
+It represents scheduled bookings from 11 Japanese sushi restaurants. The
+[Sushiro Hong Kong app instructions](https://www.facebook.com/SUSHIROHONGKONG/videos/613189672422879/)
+provide context for check-in. The team had no observed branch records.
 
-## Reproduce the earlier experiments
+## Reproduce the proposal and earlier sensitivity runs
 
-The original run and the earlier Japanese booking comparison used no
-abandonment. The course expansion introduced the patience setting that the
-rebuilt report uses as its baseline. Use fresh output directories.
+The original study and the earlier standalone booking sensitivity used no
+patience clock. The course expansion introduced the patience setting used
+as the final report baseline.
 
-```text
+```sh
 python -B 07_Experiments/run_study.py --output-dir rerun/base
 python -B 09_Verification/verify_statistics.py --results rerun/base/production --output rerun/base/statistics_receipt.json
 python -B compare_expected.py --results rerun/base/production
-python -B 07_Experiments/run_course_expansion.py --accepted 07_Experiments/results/accepted --output rerun/expansion
+python -B 07_Experiments/run_course_expansion.py --accepted rerun/base --output rerun/expansion
 python -B 09_Verification/verify_course_expansion.py rerun/expansion
 python -B 07_Experiments/run_kaggle_sushi_sensitivity.py --profile 07_Experiments/results/kaggle_sushi/booking_profile.json --output rerun/kaggle
 ```
 
-Install `requirements-figures.txt` to rerender the original figures with
-`07_Experiments/plot_results.py` or `07_Experiments/plot_course_expansion.py`.
+The report verifier accepts `--prior-s8 rerun/expansion` to compare its
+baseline against the earlier patience study. The original plotting scripts
+use `requirements-figures.txt`. Pass `--results rerun/base/production` or
+`--results rerun/expansion` to the respective plotting script.
 
-## Attribution
+## Acknowledgements
 
-SEEM3410 course materials informed the simulation methods. OpenAI Codex and
-ChatGPT assisted with design, coding, testing and analysis. The study guide
-identifies the public check-in and reservation-data sources.
+We used OpenAI Codex and ChatGPT to assist with model design, Python
+implementation and verification, simulation experiments, and drafting and
+editing the project write-up. The authors are responsible for the analysis
+and its accuracy.
